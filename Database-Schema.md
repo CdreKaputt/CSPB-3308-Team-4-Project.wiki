@@ -66,6 +66,8 @@
 | `owner_id`    | `INT`          | Foreign Key (users.id), Not Null, member who added event |
 | `created_at`  | `TIMESTAMP`    | Default CURRENT_TIMESTAMP                                |
 | `updated_at`  | `TIMESTAMP`    | Default CURRENT_TIMESTAMP on update                      |
+* `trip_id` references `trips`
+* `owner_id` references `users`
 
 ## expenses
 
