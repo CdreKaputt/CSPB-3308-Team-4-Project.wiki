@@ -5,7 +5,7 @@
 | Column Name       | Datatype       | Constraint/Description              |
 |-------------------|----------------|-------------------------------------|
 | `id`              | `INT`          | Primary Key, Not Null               |
-| `username`        | `VARCHAR(50)`  | Not Null, Unique                    |
+| `username`        | `VARCHAR(80)`  | Not Null, Unique                    |
 | `email`           | `VARCHAR(100)` | Not Null, Unique                    |
 | `first_name`      | `VARCHAR(100)` | Not Null                            |
 | `last_name`       | `VARCHAR(100)` | Not Null                            |
