@@ -54,7 +54,7 @@
 * `trip_id` references `trips`
 * `owner_id` references `users`
 
-## `events` (the itenerary)
+## `events` (the itinerary)
 
 | Column Name   | Datatype       | Constraint/Description                                   |
 |---------------|----------------|----------------------------------------------------------|
@@ -68,6 +68,19 @@
 | `updated_at`  | `TIMESTAMP`    | Default CURRENT_TIMESTAMP on update                      |
 * `trip_id` references `trips`
 * `owner_id` references `users`
+
+## `attendees` (joins `users`, `trips` and `events` for itinerary)
+| Column Name   | Datatype    | Constraint/Description               |
+|---------------|-------------|--------------------------------------|
+| `id`          | `INT`       | Primary Key, Not Null                |
+| `event_id`    | `INT`       | Foreign Key on (events.id), Not Null |
+| `trip_id`     | `INT`       | Foreign Key on (trips.id), Not Null  |
+| `attendee_id` | `INT`       | Foreign Key on (users.id), Not Null  |
+| `created_at`  | `TIMESTAMP` | Default CURRENT_TIMESTAMP            |
+| `updated_at`  | `TIMESTAMP` | Default CURRENT_TIMESTAMP on update  |
+* `event_id` references `events`
+* `trip_id` references `trips`
+* `attendee_id` references `users`
 
 ## expenses
 
