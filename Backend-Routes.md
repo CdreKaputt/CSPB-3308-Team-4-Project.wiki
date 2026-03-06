@@ -37,7 +37,7 @@
 
 - `GET /api/members/` - return a list of users who are members of a specific trip
   - pass back `trip_id` in query params object
-  - NOTE: `trips.members` association can be used instead to reduce unnecessary api call)
+  - NOTE: `trip.members` association can be used instead to reduce unnecessary api call)
   - *--> Used by `Trip Overview` page*
 - `POST /api/members` - Add a new member to a trip
   - pass back `trip_id` key in query params object
@@ -78,7 +78,7 @@
 ### `attendees`
 - `GET /api/attendees` - return a list of users who are attendees of a specific event
   - pass back `event_id` in query params object
-  - NOTE: `events.attendees` association can be used instead to reduce unnecessary api call
+  - NOTE: `event.attendees` association can be used instead to reduce unnecessary api call
   - *--> Used by `Itinerary` page and/or `Event` page*
 - `POST /api/attendees` - Add a new attendee to an event
   - pass back `event_id` key in query params object
@@ -97,12 +97,15 @@
 - `PATCH /api/items/<expense_id>` - edit an expense 
   - *--> Used by `Expense Edit Form` (embedded in `Cost Splitter` page)*
 - `DELETE /api/items/<expense_id>` - delete an expense
-  - *--> Used by `Expense Delete Button` (embedded in `Cost Splitter` page)*
+  - *--> Used by `Expense Delete Button` on `Cost Splitter` page*
 
-### `splits` (unnecessary)
-- Routes for splits are not needed at this time.
-- Leverage splits association with `events` table
-- If deemed necessary could use:
-  - `GET /api/splits/<expense_id>` - return a list of splits who are attendees of a specific event
+### `splits` (This is going to be a tricky one, suggest adding it as a REACH goal and introducing an `Event` page as higher priority)
+- `GET /api/splits/` - return a list of splits for a specific expense
+  - pass back `expense_id` in query params object
+  - NOTE: `expense.splits` association can be used instead to reduce unnecessary api call
   - *--> Used by `Cost Splitter` page*
-
+- POST /api/splits/` - add a split(s) for an expense
+  - pass back `expense_id` in query params object
+  - pass back list of `user_ids` in query params object
+  - *--> Used by `Expenses POST/PATCH` routes
+    - NOTE: calculation and input of splits to be a side effect of adding or editing an expense
