@@ -23,7 +23,7 @@
   - *--> Used by `Dashboard` page*
 - `GET /api/trips/<trip_id>` - return a specific trip and associated trip data
   - *--> Used by `Trip Overview` page*
-- `POST /api/trips - create a new trip associated with the current user
+- `POST /api/trips` - create a new trip associated with the current user
   - pass back `user_id` in query params object
   - *--> Used by `Trip Create Form` (embedded in `Trip Overview` page)*
 - `PATCH /api/trips/<trip_id>` - edit a specific trip
