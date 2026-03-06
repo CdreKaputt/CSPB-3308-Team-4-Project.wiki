@@ -33,10 +33,12 @@
 - `DELETE /api/trips/<trip_id>` - delete a specific trip
   - *--> Used by `Trip Delete Button` on `Trip Overview` page*
 
-### `memberships` 
+### `members` 
 
-- `GET /api/members/<trip_id>` - return a list of users who are members of a specific trip
-  - *--> Used by `Trip Overview` page (`trips.members` association can be used instead to reduce unnecessary api call)*
+- `GET /api/members/` - return a list of users who are members of a specific trip
+  - pass back `trip_id` in query params object
+  - NOTE: `trips.members` association can be used instead to reduce unnecessary api call)
+  - *--> Used by `Trip Overview` page*
 - `POST /api/members` - Add a new member to a trip
   - pass back `trip_id` key in query params object
   - pass back `user_id` key in query params object (user to add not current user)
@@ -73,12 +75,17 @@
 - `DELETE /api/items/<events_id>` - delete an event
   - *--> Used by `Event Delete Button` (embedded on `Itinerary` page and/or `Event` page)* 
 
-### `attendees` (unnecessary)
-- Routes for attendees are not needed at this time.
-- Leverage attendees association with `events` table
-- If deemed necessary could use:
-  - `GET /api/attendees/<event_id>` - return a list of users who are attendees of a specific event
+### `attendees`
+- `GET /api/attendees` - return a list of users who are attendees of a specific event
+  - pass back `event_id` in query params object
+  - NOTE: `events.attendees` association can be used instead to reduce unnecessary api call
   - *--> Used by `Event` page and/or `Itinerary` page*
+- `POST /api/attendees` - Add a new attendee to an event
+  - pass back `event_id` key in query params object
+  - pass back `user_id` key in query params object (user to add not current user, unless current users is adding themselves)
+  - *--> Used by `Add Attendee Form` (embedded on `Itinerary` page and/or `Event` page)*
+- `DELETE /api/attendees/<attendee_id?` - remove attendee from a event
+  - *--> Used by `Remove Attendee Button` on `Itinerary` page and/or `Event` page*
 
 ### `expenses` 
 - `GET /api/expenses` - return a list of expenses for a specific trip
