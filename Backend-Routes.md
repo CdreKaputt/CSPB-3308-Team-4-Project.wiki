@@ -104,7 +104,7 @@
   - pass back `expense_id` in query params object
   - NOTE: `expense.splits` association can be used instead to reduce unnecessary api call
   - *--> Used by `Cost Splitter` page*
-- POST /api/splits/` - add a split(s) for an expense
+- `POST /api/splits/` - add a split(s) for an expense
   - pass back `expense_id` in query params object
   - pass back list of `user_ids` in query params object
   - *--> Used by `Expenses POST/PATCH` routes
