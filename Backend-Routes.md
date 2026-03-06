@@ -19,7 +19,7 @@
 
 - `GET /api/trips` - return a list of trips associated with the current user 
   - pass back `user_id` key in query params object  
-  - **Used by `Trip Overview` page**
+  - *--> Used by `Trip Overview` page*
 - `POST /api/trips - create a new trip associated with the current user
   - pass back `user_id` in query params object
 - `GET /api/trips/<trip_id>` - return a specific trip and associated trip data
