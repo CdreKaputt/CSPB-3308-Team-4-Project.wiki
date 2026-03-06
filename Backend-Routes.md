@@ -3,7 +3,7 @@
 ### `users`
 
 - `GET /api/users` - return the current user data
-  - *--> Used by various other pages for refreshing user data for currently logged in user (i.e. the current user)*
+  - *--> Used by various pages for refreshing user data for currently logged in user (i.e. the current user)*
 - `POST /api/users` - sign up a new user
   - *--> Used by `Signup Form` to signup a new user (can have side effect of logging in newly signed up user)*
 
