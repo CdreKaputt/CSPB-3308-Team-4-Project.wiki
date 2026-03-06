@@ -79,12 +79,12 @@
 - `GET /api/attendees` - return a list of users who are attendees of a specific event
   - pass back `event_id` in query params object
   - NOTE: `events.attendees` association can be used instead to reduce unnecessary api call
-  - *--> Used by `Event` page and/or `Itinerary` page*
+  - *--> Used by `Itinerary` page and/or `Event` page*
 - `POST /api/attendees` - Add a new attendee to an event
   - pass back `event_id` key in query params object
-  - pass back `user_id` key in query params object (user to add not current user, unless current users is adding themselves)
+  - pass back `user_id` key in query params object (current user id as current user elects to attend events)
   - *--> Used by `Add Attendee Form` (embedded on `Itinerary` page and/or `Event` page)*
-- `DELETE /api/attendees/<attendee_id?` - remove attendee from a event
+- `DELETE /api/attendees/<attendee_id>` - remove attendee from a event
   - *--> Used by `Remove Attendee Button` on `Itinerary` page and/or `Event` page*
 
 ### `expenses` 
