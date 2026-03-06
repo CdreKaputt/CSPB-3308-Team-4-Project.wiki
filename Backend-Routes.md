@@ -4,6 +4,8 @@
 
 - `GET /api/users` - return the current user data
   - *--> Used by various pages for refreshing user data for currently logged in user (i.e. the current user)*
+  - NICE to HAVE: add friends to a trip by search of user by user name
+    - pass back `username` key in query params object
 - `POST /api/users` - sign up a new user
   - *--> Used by `Signup Form` to signup a new user (can have side effect of logging in newly signed up user)*
 
@@ -31,14 +33,19 @@
 - `DELETE /api/trips/<trip_id>` - delete a specific trip
   - *--> Used by `Trip Delete Button` on `Trip Overview` page*
 
-### `memberships` (unnecessary)
-- Routes for memberships are not needed at this time.
-- Leverage members association with `trips` table
-- If deemed necessary could use:
-  - `GET /api/members/<trip_id>` - return a list of users who are members of a specific trip
-  - *--> Used by `Trip Overview` page*
+### `memberships` 
+
+- `GET /api/members/<trip_id>` - return a list of users who are members of a specific trip
+  - *--> Used by `Trip Overview` page (`trips.members` association can be used instead to reduce unnecessary api call)*
+- `POST /api/members` - Add a new member to a trip
+  - pass back `trip_id` key in query params object
+  - pass back `user_id` key in query params object (user to add not current user)
+  - *--> Used by `Add Member Form` (embedded on `Trip Overview` page)*
+- `DELETE /api/members/<member_id?` - remove member from a trip (i.e. someone flaked)
+  - *--> Used by `Remove Member Button` on `Trip Overview` page*
 
 ### `items`
+
 - `GET /api/items` - return a list of items for a specific trip
   - pass back `trip_id` key in query params object 
   - *--> Used by `Pack List` page*
