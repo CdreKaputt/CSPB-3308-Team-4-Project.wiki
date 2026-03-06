@@ -107,5 +107,5 @@
 - `POST /api/splits/` - add a split(s) for an expense
   - pass back `expense_id` in query params object
   - pass back list of `user_ids` in query params object
-  - *--> Used by `Expenses POST/PATCH` routes
+  - *--> Used by `Expenses POST/PATCH` routes*
     - NOTE: calculation and input of splits to be a side effect of adding or editing an expense
