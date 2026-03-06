@@ -64,9 +64,10 @@
 - `POST /api/events` - create a new event associated with a specific trip
   - pass back `trip_id` key in query params object
   - pass back `user_id` key in query params object 
-  - *--> Used by `Event Create Form` (embedded on `Itinerary` page*
+  - *--> Used by `Event Create Form` (embedded on `Itinerary` page)*
 - `GET /api/events/<event_id>` - get a specific event's data
   - *--> Used by `Event` page*
+  - NOTE: THIS PAGE DOES NOT EXIST IN OUR DESIGN CURRENTLY
 - `PATCH /api/items/<event_id>` - edit an event 
   - *--> Used by `Event Edit Form` (embedded on `Itinerary` page and/or `Event` page)*
 - `DELETE /api/items/<events_id>` - delete an event
