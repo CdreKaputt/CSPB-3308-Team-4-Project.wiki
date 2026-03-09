@@ -70,9 +70,9 @@
 - `GET /api/events/<event_id>` - get a specific event's data
   - *--> Used by `Event` page*
   - NOTE: THIS PAGE DOES NOT EXIST IN OUR DESIGN CURRENTLY
-- `PATCH /api/items/<event_id>` - edit an event 
+- `PATCH /api/events/<event_id>` - edit an event 
   - *--> Used by `Event Edit Form` (embedded on `Itinerary` page and/or `Event` page)*
-- `DELETE /api/items/<events_id>` - delete an event
+- `DELETE /api/events/<events_id>` - delete an event
   - *--> Used by `Event Delete Button` (embedded on `Itinerary` page and/or `Event` page)* 
 
 ### `attendees`
