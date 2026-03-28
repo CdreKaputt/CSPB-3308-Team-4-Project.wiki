@@ -1,111 +1,118 @@
 ## API Endpoints
 
-### `users`
-
-- `GET /api/users` - return the current user data
-  - *--> Used by various pages for refreshing user data for currently logged in user (i.e. the current user)*
-  - NICE to HAVE: add friends to a trip by search of user by user name
-    - pass back `username` key in query params object
-- `POST /api/users` - sign up a new user
-  - *--> Used by `Signup Form` to signup a new user (can have side effect of logging in newly signed up user)*
-
 ### `auth`
+Login - `login()`
+- `GET /login` - render login form template
+- `POST /login` - login an existing user
 
-- `GET /api/auth` - restore authorized session of logged in user
-  - *--> Used by app to restore authroized session of logged in user if token expires or page is hard refreshed*
-- `POST /api/auth` - log in
-  - *--> Used by `Login Form` page*
-- `DELETE /api/auth` - log out
-  - *--> Used by `Logout Link` (a hidden form)*
+Signup = `signup()`
+- `GET /signup` - render signup form template
+- `POST /signup` - signup a new user
+
+Logout - `logout()`
+- `POST - /logout` - logout current user, remove from session
 
 ### `trips`
+Return Trip Data - `trips()`
+- `GET /trips` - return all trips associated with current user
+- `GET /trips/<trip_id>` - return a single trip
 
-- `GET /api/trips` - return a list of trips associated with the current user 
-  - pass back `user_id` key in query params object  
-  - *--> Used by `Dashboard` page*
-- `GET /api/trips/<trip_id>` - return a specific trip and associated trip data
-  - *--> Used by `Trip Overview` page*
-- `POST /api/trips` - create a new trip associated with the current user
-  - pass back `user_id` in query params object
-  - *--> Used by `Trip Create Form` (embedded in `Trip Overview` page)*
-- `PATCH /api/trips/<trip_id>` - edit a specific trip
-  - *--> Used by `Trip Edit Form` (embedded in `Trip Overview` page)*
-- `DELETE /api/trips/<trip_id>` - delete a specific trip
-  - *--> Used by `Trip Delete Button` on `Trip Overview` page*
+Create a Trip - `new_trip()`
+- `GET /trips/new` - render new trip form template
+- `POST /trips/new` - create a new trip (add to database)
 
-### `members` 
+Edit a Trip - `edit_trip()`
+- `GET /trips/edit/<trip_id>` - render trip edit form template
+- `POST /trips/edit/<trip_id>` - update existing trip in database
 
-- `GET /api/members/` - return a list of users who are members of a specific trip
-  - pass back `trip_id` in query params object
-  - NOTE: `trip.members` association can be used instead to reduce unnecessary api call)
-  - *--> Used by `Trip Overview` page*
-- `POST /api/members` - Add a new member to a trip
-  - pass back `trip_id` key in query params object
-  - pass back `user_id` key in query params object (user to add not current user)
-  - *--> Used by `Add Member Form` (embedded on `Trip Overview` page)*
-- `DELETE /api/members/<member_id?` - remove member from a trip (i.e. someone flaked)
-  - *--> Used by `Remove Member Button` on `Trip Overview` page*
+Delete a Trip - `delete_trip()`
+- `POST /trips/delete/<trip_id>` - remove a trip from the database
+
+### `memberships` 
+
+Return Membership Data
+- No route needed, use `memberships` association on `Trip` model
+
+Add a Member - `new_membership()`
+- `POST /memberships/new` - Add a new member to a trip
+  - pass back `trip_id` in hidden form input
+  - pass back `user_id` in hidden form input
+
+Remove a Member - `delete_membership()`
+- `POST /memberships/delete/<membership_id>` - remove member from a trip (i.e. someone flaked)
 
 ### `items`
 
-- `GET /api/items` - return a list of items for a specific trip
-  - pass back `trip_id` key in query params object 
-  - *--> Used by `Pack List` page*
-- `POST /api/items` - create a new item associated with a specific trip
-  - pass back `trip_id` key in query params object 
-  - *--> Used by `Create Item Form` (embedded on `Pack List` page)*
-- `PATCH /api/items/<item_id>` - edit an item 
-  - *--> Used by `Edit Item Form` (embedded on `Pack List` page)*
-- `DELETE /api/items/<item_id>` - delete an item
-  - *--> Used by `Delete Item Button` (embedded on `Pack List` page)*
+Return Item Data - `items()`
+- No route needed, use `items` association on `Trip` model
+
+Add Item to Pack List - `new_item()`
+- `GET /items/new` - render new item form template
+- `POST /items/new` - create a new item associated with a specific trip
+  - pass back `trip_id` key in hidden form input
+
+Edit an Item - `edit_item()`
+- `GET /items/edit` - render item edit form template
+- `POST /items/eidt/<item_id>` - edit an item
+
+Remove an Item - `delete_item()`
+- `POST /items/delete/<item_id>` - delete an item from a trip
 
 ### `events`
-- `GET /api/events` - return a list of events for a specific trip
-  - pass back `trip_id` key in query params object 
-  - *--> Used by `Itinerary` page*
-- `POST /api/events` - create a new event associated with a specific trip
-  - pass back `trip_id` key in query params object
-  - pass back `user_id` key in query params object 
-  - *--> Used by `Event Create Form` (embedded on `Itinerary` page)*
-- `GET /api/events/<event_id>` - get a specific event's data
-  - *--> Used by `Event` page*
-  - NOTE: THIS PAGE DOES NOT EXIST IN OUR DESIGN CURRENTLY
-- `PATCH /api/events/<event_id>` - edit an event 
-  - *--> Used by `Event Edit Form` (embedded on `Itinerary` page and/or `Event` page)*
-- `DELETE /api/events/<events_id>` - delete an event
-  - *--> Used by `Event Delete Button` (embedded on `Itinerary` page and/or `Event` page)* 
+
+Return Event Data - `events()`
+- No route needed for list of events, use `events` association on `Trip` model
+- `GET /event/<event_id>` - render event show template for specific event
+
+Add new event - `new_event()`
+- `GET /events/new` - render new event form template
+- `POST /events/new` - create a new event associated with a specific trip
+  - pass back `trip_id` key in hidden form input
+  - pass back `user_id` key in hidden form input
+
+Edit an event - `edit_event()`
+- `GET events/<event_id>` - render event edit form 
+- `POST events/<event_id>` - edit an event
+
+Delete an event - `delete_event()`
+- `POST /events/<events_id>` - delete an event
 
 ### `attendees`
-- `GET /api/attendees` - return a list of users who are attendees of a specific event
-  - pass back `event_id` in query params object
-  - NOTE: `event.attendees` association can be used instead to reduce unnecessary api call
-  - *--> Used by `Itinerary` page and/or `Event` page*
-- `POST /api/attendees` - Add a new attendee to an event
-  - pass back `event_id` key in query params object
-  - pass back `user_id` key in query params object (current user id as current user elects to attend events)
-  - *--> Used by `Add Attendee Form` (embedded on `Itinerary` page and/or `Event` page)*
-- `DELETE /api/attendees/<attendee_id>` - remove attendee from a event
-  - *--> Used by `Remove Attendee Button` on `Itinerary` page and/or `Event` page*
+Return attendees Data
+- No route needed, use `attendees` association on `Event` model
+
+Add new attendee - `new_attendee()`
+- No form, logged in user who is a member of a trip clicks a button (form) to join event
+- `POST /attendees/new` - Add a new attendee to an event
+  - pass back `event_id` key in hidden form input
+  - pass back `user_id` key in hidden form input
+
+Remove an attendee - `delete_attendee()`
+- `POST /attendees/<attendee_id>` - remove attendee from an event
 
 ### `expenses` 
-- `GET /api/expenses` - return a list of expenses for a specific trip
-  - pass back `trip_id` key in query params object
-  - *--> Used by `Cost Splitter` page*
-- `POST /api/expenses` - create a new expense associated with a specific trip
-  - pass back `trip_id` key in query params object
-  - *--> Used by `Expense Create Form` (embedded in `Cost Splitter` page)*
-- `PATCH /api/items/<expense_id>` - edit an expense 
-  - *--> Used by `Expense Edit Form` (embedded in `Cost Splitter` page)*
-- `DELETE /api/items/<expense_id>` - delete an expense
-  - *--> Used by `Expense Delete Button` on `Cost Splitter` page*
+No route needed, use `expenses` association on `Trip` model
 
-### `splits` (This is going to be a tricky one, suggest adding it as a REACH goal and introducing an `Event` page as higher priority)
-- `GET /api/splits/` - return a list of splits for a specific expense
-  - pass back `expense_id` in query params object
-  - NOTE: `expense.splits` association can be used instead to reduce unnecessary api call
-  - *--> Used by `Cost Splitter` page*
-- `POST /api/splits/` - add a split(s) for an expense
-  - pass back `expense_id` in query params object
-  - pass back list of `user_ids` in query params object
-  - *--> Used by `Expenses POST/PATCH` routes*
-    - NOTE: calculation and input of splits to be a side effect of adding or editing an expense
+Add an expense - `new_expense()`
+- `GET /expenses/new` - render new expense form template
+- `POST /api/expenses` - create a new expense associated with a specific trip
+  - pass back `trip_id` key in hidden form input
+
+Edit an expense - `edit_expense()`
+- `GET /expenses/edit/<expense_id>` - render expense edit form template
+- `POST /expenses/edit/<expense_id>` - edit an expense 
+
+Delete an expense - `delete_expense()`
+- `DELETE /expenses/delete/<expense_id>` - delete an expense
+
+### `splits` 
+- REACH GOAL (not ready to impliment)
+- Represents shared (split) portion of expenses for members of a trip
+
+### Discovery
+
+Return Public Trip Data - `discovery()`
+- `GET /discovery` - render discovery page template
+  - Makes a query to trips table to select all "public" trips
+  - Returns list of trips with (trip_name, trip_id, membership count, trip_start_date, trip_end_date
+  - Rendered discovery template should display list of trips as links to `GET /trips/<trip_id>
