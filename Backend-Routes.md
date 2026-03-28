@@ -88,7 +88,7 @@ Add new attendee - `new_attendee()`
   - pass back `user_id` key in hidden form input
 
 Remove an attendee - `delete_attendee()`
-- `POST /attendees/<attendee_id>` - remove attendee from an event
+- `POST /attendees/delete/<attendee_id>` - remove attendee from an event
 
 ### `expenses` 
 No route needed, use `expenses` association on `Trip` model
