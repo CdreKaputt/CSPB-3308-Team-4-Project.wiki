@@ -60,19 +60,21 @@ Remove an Item - `delete_item()`
 
 ### `events`
 
-Return Event Data - `events()`
-- No route needed for list of events, use `events` association on `Trip` model
-- `GET /event/<event_id>` - render event show template for specific event
+Return All Event Data - `trip_events()`
+- `GET /events/<trip_id>` - show all events for a trip
+
+Return Event Data - `event_overview()`
+- `GET /<event_id>` - render event show template for specific event
 
 Add new event - `new_event()`
-- `GET /events/new` - render new event form template
-- `POST /events/new` - create a new event associated with a specific trip
+- `GET /<trip_id>/new` - render new event form template
+- `POST /<trip_id>/new` - create a new event associated with a specific trip
   - pass back `trip_id` key in hidden form input
   - pass back `user_id` key in hidden form input
 
 Edit an event - `edit_event()`
-- `GET events/<event_id>` - render event edit form 
-- `POST events/<event_id>` - edit an event
+- `GET edit/<event_id>` - render event edit form 
+- `POST edit/<event_id>` - edit an event
 
 Delete an event - `delete_event()`
 - `POST /events/<events_id>` - delete an event
